@@ -6,7 +6,8 @@
 <li><strong>Backend-Managed Token Refresh</strong></li>
 </ol>
 <p>The document also includes <strong>High-Level Design (HLD)</strong>, <strong>Low-Level Design (LLD)</strong>, and <strong>Architecture Diagrams</strong>.</p>
-<hr>
+<hr>![System arch design flow](https://github.com/sonuprajapati15/Authentication-Authorization/blob/main/refrsh_token.png)
+
 <h2>2. High-Level Design (HLD)</h2>
 <h3>Problem Statement</h3>
 <ul>
