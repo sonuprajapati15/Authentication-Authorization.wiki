@@ -1,4 +1,4 @@
-<html><head></head><body><h1><strong>Extending Role-Based Access Control (RBAC) with Dynamic Role Management &amp; Attribute-Based Access Control (ABAC)</strong></h1>
+<html><head></head><body><h1><strong>Role-Based Access Control (RBAC) with Dynamic Role Management &amp; Attribute-Based Access Control (ABAC)</strong></h1>
 <p>Now, let’s enhance our <strong>RBAC system</strong> by adding:<br>
 ✅ <strong>Dynamic Role Management</strong> – Admins can create and update roles &amp; permissions at runtime.<br>
 ✅ <strong>Attribute-Based Access Control (ABAC)</strong> – Access decisions based on <strong>user attributes (e.g., department, location, seniority, etc.)</strong>, not just roles.</p>
