@@ -2,6 +2,8 @@
 
 ## High-Level Design (HLD)
 
+![token based image url](https://github.com/sonuprajapati15/Authentication-Authorization/blob/main/token%20based%20auth.png)
+
 ### Overview
 JWT (JSON Web Token) based authentication and authorization is a mechanism to securely validate users and control access to resources using cryptographically signed tokens instead of traditional session-based authentication.
 
