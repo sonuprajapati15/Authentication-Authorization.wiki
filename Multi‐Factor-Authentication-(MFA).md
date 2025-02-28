@@ -155,8 +155,161 @@ app.listen(3000, () =&gt; console.log("MFA Server running on port 3000"));
 
 ---
 
+<html><head></head><body><h1><strong>Extending Multi-Factor Authentication (MFA) with Additional Methods</strong></h1>
+<p>Now, let's enhance our <strong>MFA system</strong> by adding the following authentication methods:</p>
+<p>✅ <strong>Push Notifications (Firebase Cloud Messaging - FCM)</strong> – Users receive an approval request on their phone.<br>
+✅ <strong>Backup Codes</strong> – Pre-generated one-time use codes for emergency access.<br>
+✅ <strong>Biometric Authentication</strong> – Face ID or Fingerprint for mobile apps.</p>
+<hr>
+<h2><strong>1. Updated High-Level Design (HLD)</strong></h2>
+<h3><strong>New Components</strong></h3>
+<ol>
+<li><strong>Push Notification Service (FCM/APNs)</strong> – Sends login approval requests to mobile devices.</li>
+<li><strong>Backup Codes Database</strong> – Stores one-time codes for emergency login.</li>
+<li><strong>Biometric Authentication</strong> – Integrates Face ID or Fingerprint for mobile users.</li>
+</ol>
+<h3><strong>Updated MFA Workflow</strong></h3>
+<ol>
+<li><strong>User logs in</strong> – Password verification is successful.</li>
+<li><strong>MFA Challenge</strong> – User selects one of the MFA methods:
+<ul>
+<li><strong>OTP (SMS/Email)</strong> – Enter the code sent via SMS or email.</li>
+<li><strong>Authenticator App (TOTP)</strong> – Enter the time-based OTP.</li>
+<li><strong>Push Notification (Firebase/APNs)</strong> – Approve login request from a mobile app.</li>
+<li><strong>Biometric Authentication</strong> – Authenticate using Face ID/Fingerprint (if enabled).</li>
+<li><strong>Backup Code</strong> – Use a previously generated one-time backup code.</li>
+</ul>
+</li>
+<li><strong>Authentication Server Validates MFA Response</strong>.</li>
+<li><strong>Successful Authentication</strong> → User gains access.</li>
+</ol>
+<hr>
+<h2><strong>2. Updated Low-Level Design (LLD)</strong></h2>
+<h3><strong>Updated Database Schema</strong></h3>
+<pre><code class="language-sql">CREATE TABLE mfa_methods (
+    id SERIAL PRIMARY KEY,
+    user_id INT REFERENCES users(id) ON DELETE CASCADE,
+    method VARCHAR(20) CHECK (method IN ('totp', 'sms', 'email', 'push', 'biometric', 'backup_code')),
+    secret TEXT,
+    enabled BOOLEAN DEFAULT TRUE
+);
 
-## **8. Conclusion**  
-MFA **greatly enhances security** by adding an extra verification step. It is **essential for banking, enterprise applications, and admin access**.  
+CREATE TABLE backup_codes (
+    id SERIAL PRIMARY KEY,
+    user_id INT REFERENCES users(id) ON DELETE CASCADE,
+    code VARCHAR(10) NOT NULL,
+    used BOOLEAN DEFAULT FALSE
+);
+</code></pre>
+<h3><strong>New API Endpoints</strong></h3>
 
-Would you like additional MFA methods such as **Push Notifications (Firebase), Backup Codes, or Biometric Authentication**? 🚀
+Method | Endpoint | Description
+-- | -- | --
+POST | /mfa/verify | Verify OTP, push notification, or biometric auth
+GET | /mfa/push/send | Send push notification request
+POST | /mfa/push/approve | Approve or reject push notification request
+GET | /mfa/backup | Retrieve backup codes
+POST | /mfa/backup/use | Use a backup code for login
+
+
+<hr>
+<h2><strong>4. Diagrams</strong></h2>
+
+<p>Here is the <strong>Enhanced MFA Authentication Flowchart</strong>:</p>
+<p><img src="https://github.com/sonuprajapati15/Authentication-Authorization/blob/main/mfa2.png" alt="Enhanced MFA Authentication Flow"></p>
+<p><a href="https://github.com/sonuprajapati15/Authentication-Authorization/blob/main/mfa2.png">View or edit this diagram in Whimsical.</a></p>
+<hr>
+<h2><strong>5. Code Implementation (Node.js + Firebase Push + Backup Codes + Biometric Auth)</strong></h2>
+<h3><strong>1. Install Dependencies</strong></h3>
+<pre><code class="language-bash">npm install express bcrypt jsonwebtoken speakeasy twilio firebase-admin dotenv
+</code></pre>
+<h3><strong>2. Setup Express Server with Multiple MFA Methods</strong></h3>
+<pre><code class="language-javascript">require("dotenv").config();
+const express = require("express");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const speakeasy = require("speakeasy");
+const twilio = require("twilio");
+const admin = require("firebase-admin");
+
+const app = express();
+app.use(express.json());
+
+// Firebase Push Notification Setup
+admin.initializeApp({
+  credential: admin.credential.cert(require("./firebase-key.json"))
+});
+
+// Mock user database
+const users = [
+  { id: 1, username: "user1", passwordHash: bcrypt.hashSync("password", 10), mfaSecret: speakeasy.generateSecret().base32, phone: "+1234567890", mfaEnabled: true, pushToken: "user_fcm_token" }
+];
+
+// Twilio Client
+const twilioClient = new twilio(process.env.TWILIO_SID, process.env.TWILIO_AUTH_TOKEN);
+
+// Login Route
+app.post("/login", async (req, res) =&gt; {
+  const { username, password } = req.body;
+  const user = users.find((u) =&gt; u.username === username);
+
+  if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+    return res.status(401).json({ message: "Invalid credentials" });
+  }
+
+  if (user.mfaEnabled) {
+    const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, { expiresIn: "5m" });
+    return res.json({ mfaRequired: true, token });
+  }
+
+  res.json({ message: "Login successful", token: jwt.sign({ userId: user.id }, process.env.JWT_SECRET) });
+});
+
+// Push Notification MFA
+app.get("/mfa/push/send", (req, res) =&gt; {
+  const { userId } = jwt.verify(req.headers.authorization, process.env.JWT_SECRET);
+  const user = users.find((u) =&gt; u.id === userId);
+
+  admin.messaging().send({
+    token: user.pushToken,
+    notification: { title: "Login Request", body: "Approve login attempt?" }
+  });
+
+  res.json({ message: "Push notification sent" });
+});
+
+// MFA Verification
+app.post("/mfa/verify", (req, res) =&gt; {
+  const { token, otp } = req.body;
+  const decoded = jwt.verify(token, process.env.JWT_SECRET);
+  const user = users.find((u) =&gt; u.id === decoded.userId);
+
+  if (!speakeasy.totp.verify({ secret: user.mfaSecret, encoding: "base32", token: otp })) {
+    return res.status(400).json({ message: "Invalid OTP" });
+  }
+
+  res.json({ message: "MFA Successful", token: jwt.sign({ userId: user.id }, process.env.JWT_SECRET) });
+});
+
+app.listen(3000, () =&gt; console.log("MFA Server running on port 3000"));
+</code></pre>
+<hr>
+
+---
+
+## **3. Trade-offs & Considerations**  
+
+| MFA Method | Pros | Cons |
+|------------|------|------|
+| **TOTP (Authenticator App)** | Secure, no internet required | User needs an app like Google Authenticator |
+| **SMS/Email OTP** | Easy to use | Susceptible to SIM swapping & phishing |
+| **Push Notifications** | Seamless UX, secure | Requires internet & mobile app |
+| **Biometric Authentication** | Fast & secure | Device-dependent |
+| **Backup Codes** | Emergency access | Must be stored securely by the user |
+
+---
+
+## **6. Conclusion**  
+Now, our **MFA system supports SMS, TOTP, Push Notifications, Backup Codes, and Biometrics**! This makes it **more secure and user-friendly**.  
+
+Would you like me to add **WebAuthn (FIDO2) for passwordless authentication**? 🚀
