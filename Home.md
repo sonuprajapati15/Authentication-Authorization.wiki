@@ -8,4 +8,5 @@ Welcome to the Authentication-Authorization wiki!
 * [Session‐Based Authentication and Authorization](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Session%E2%80%90Based-Authentication-and-Authorization)
 * [OAuth 2.0 Authentication and Authorization](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/OAuth-2.0-Authentication-and-Authorization)
 * [SAML Authentication and Authorization](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/SAML-Authentication-and-Authorization)
+* [Multi‐Factor Authentication (MFA)](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Multi%E2%80%90Factor-Authentication-(MFA))
 * [Refresh-Token-strategy](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Refresh-Token)
