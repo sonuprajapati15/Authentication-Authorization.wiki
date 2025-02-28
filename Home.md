@@ -5,4 +5,5 @@ Welcome to the Authentication-Authorization wiki!
 * [All Patterns USP's](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/All-Patterns-USP's)
 * [JWT (JSON Web Token)](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/JWT-(JSON-Web-Token))
 * [Token-Based Authentication and Authorization](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Token%E2%80%90Based-Authentication-and-Authorization)
+* [Session‐Based Authentication and Authorization](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Session%E2%80%90Based-Authentication-and-Authorization)
 * [Refresh-Token-strategy](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Refresh-Token)
