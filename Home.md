@@ -10,5 +10,6 @@ Welcome to the Authentication-Authorization wiki!
 * [SAML Authentication and Authorization](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/SAML-Authentication-and-Authorization)
 * [Multi‐Factor Authentication (MFA)](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Multi%E2%80%90Factor-Authentication-(MFA))
 * [Role Based-Access-Control-(RBAC)](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Role%E2%80%90Based-Access-Control-(RBAC))
+* [Attribute-Based Access Control (ABAC) Authentication & Authorization](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Attribute%E2%80%90Based-Access-Control-(ABAC)-Authentication-&-Authorization)
 * [Role-Based Access Control (RBAC) with Dynamic Role Management & Attribute-Based Access Control (ABAC)](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Role%E2%80%90Based-Access-Control-(RBAC)-with-Dynamic-Role-Management-&-Attribute%E2%80%90Based-Access-Control-(ABAC))
 * [Refresh-Token-strategy](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Refresh-Token)
