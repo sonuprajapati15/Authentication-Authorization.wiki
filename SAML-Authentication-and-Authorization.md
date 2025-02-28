@@ -72,8 +72,8 @@ POST | /sso/logout | Logs the user out from all sessions
 <p>Creating now... 🎨</p>
 
 <p>Here is the <strong>SAML Authentication Flowchart</strong>:</p>
-<p><img src="https://imgr.whimsical.com/thumbnails/YNVj3jJ2Q4pvpbDqn9Lr1i/2JgWwfhqzjSjQk4MyAcfJo" alt="SAML Authentication Flow"></p>
-<p><a href="https://whimsical.com/saml-authentication-flow-YNVj3jJ2Q4pvpbDqn9Lr1i?ref=chatgpt">View or edit this diagram in Whimsical.</a></p>
+<p><img src="https://github.com/sonuprajapati15/Authentication-Authorization/blob/main/saml.png" alt="SAML Authentication Flow"></p>
+<p><a href="https://github.com/sonuprajapati15/Authentication-Authorization/blob/main/saml.png">View or edit this diagram in Whimsical.</a></p>
 <hr>
 <h2><strong>7. Code Implementation (Node.js + Express + SAML2)</strong></h2>
 <h3><strong>1. Install Dependencies</strong></h3>
