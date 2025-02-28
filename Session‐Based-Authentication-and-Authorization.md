@@ -61,10 +61,6 @@ POST | /logout | Destroy the session
 <hr>
 <h2><strong>6. Diagrams</strong></h2>
 <h3><strong>Flowchart – Session-Based Authentication Workflow</strong></h3>
-<p>I will generate a <strong>flowchart</strong> to visualize the session-based authentication flow.</p>
-<p>Creating now... 🎨</p>
-
-<p>Here is the <strong>Session-Based Authentication Flowchart</strong>:</p>
 <p><img src="https://imgr.whimsical.com/thumbnails/3Uu3rVBF382eCAD18tsiTj/JAWQmE5LJfo2dJ5bXo6VMy" alt="Session-Based Authentication Flow"></p>
 <p><a href="https://whimsical.com/session-based-authentication-flow-3Uu3rVBF382eCAD18tsiTj?ref=chatgpt">View or edit this diagram in Whimsical.</a></p>
 <hr>
