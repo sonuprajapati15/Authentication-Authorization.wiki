@@ -184,4 +184,3 @@ ES256 | Asymmetric (ECDSA) | High-security apps, blockchain
 <hr>
 <h3><strong>Conclusion</strong></h3>
 <p>JWTs provide a <strong>secure, stateless authentication mechanism</strong> when properly implemented. <strong>Choosing the right hashing strategy</strong> depends on the <strong>security level and architecture</strong> of the application.</p>
-<p>Would you like a detailed example implementation? 🚀</p></body></html>
