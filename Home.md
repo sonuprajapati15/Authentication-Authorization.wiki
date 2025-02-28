@@ -9,4 +9,5 @@ Welcome to the Authentication-Authorization wiki!
 * [OAuth 2.0 Authentication and Authorization](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/OAuth-2.0-Authentication-and-Authorization)
 * [SAML Authentication and Authorization](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/SAML-Authentication-and-Authorization)
 * [Multi‐Factor Authentication (MFA)](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Multi%E2%80%90Factor-Authentication-(MFA))
+* [Role Based-Access-Control-(RBAC)](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Role%E2%80%90Based-Access-Control-(RBAC))
 * [Refresh-Token-strategy](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Refresh-Token)
