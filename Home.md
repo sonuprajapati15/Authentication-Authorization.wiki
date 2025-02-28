@@ -12,4 +12,5 @@ Welcome to the Authentication-Authorization wiki!
 * [Role Based-Access-Control-(RBAC)](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Role%E2%80%90Based-Access-Control-(RBAC))
 * [Attribute-Based Access Control (ABAC) Authentication & Authorization](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Attribute%E2%80%90Based-Access-Control-(ABAC)-Authentication-&-Authorization)
 * [Role-Based Access Control (RBAC) with Dynamic Role Management & Attribute-Based Access Control (ABAC)](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Role%E2%80%90Based-Access-Control-(RBAC)-with-Dynamic-Role-Management-&-Attribute%E2%80%90Based-Access-Control-(ABAC))
+* [Zero Trust Security Model](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Zero-Trust-Security-Model)
 * [Refresh-Token-strategy](https://github.com/sonuprajapati15/Authentication-Authorization/wiki/Refresh-Token)
